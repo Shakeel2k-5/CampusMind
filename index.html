@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Student Stress Checker (PSS-10)</title>
+	<meta name="description" content="Offline PSS-10 stress self-check for students. No data leaves your device.">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="site-header" role="banner">
+		<h1>Student Stress Checker</h1>
+		<p class="tagline">Based on the Perceived Stress Scale (PSS-10). Runs entirely in your browser.</p>
+	</header>
+
+	<main id="app" class="container" role="main">
+		<section aria-labelledby="intro-heading" class="card">
+			<h2 id="intro-heading">About this check</h2>
+			<ul>
+				<li>No sign-in. No storage. Everything stays on your device.</li>
+				<li>Answer the 10 questions about your feelings and thoughts during the last month.</li>
+				<li>This is not a diagnosis. If you are struggling, consider talking to a counselor.</li>
+			</ul>
+		</section>
+
+		<form id="pss-form" class="card" novalidate aria-labelledby="form-heading">
+			<h2 id="form-heading">PSS-10 Questionnaire</h2>
+			<p class="assistive">For each question, select how often you felt that way in the last month.</p>
+
+			<ol class="questions" id="questions-list">
+				<!-- Questions will be injected by app.js for better maintainability and i18n readiness -->
+			</ol>
+
+			<div class="actions">
+				<button type="submit" class="btn primary">Calculate Stress</button>
+				<button type="button" id="reset-btn" class="btn">Reset</button>
+			</div>
+		</form>
+
+		<section id="results" class="card hidden" aria-live="polite" aria-atomic="true">
+			<h2>Results</h2>
+			<p id="score-text" class="score"></p>
+			<p id="level-text" class="level"></p>
+			<div id="recommendations" class="recommendations"></div>
+			<div class="actions">
+				<button type="button" id="retest-btn" class="btn">Retake</button>
+				<button type="button" id="how-btn" class="btn">How it’s calculated</button>
+			</div>
+		</section>
+
+		<section id="how" class="card" aria-labelledby="how-heading">
+			<h2 id="how-heading">How it’s calculated</h2>
+			<ol>
+				<li>There are 10 questions, each answered on a 0–4 scale: 0 = Never, 1 = Almost never, 2 = Sometimes, 3 = Fairly often, 4 = Very often.</li>
+				<li>Questions 4, 5, 7, and 8 are reverse-scored: use 4 − response for those items.</li>
+				<li>Add all 10 adjusted values to get a total between 0 and 40.</li>
+				<li>Typical interpretation: 0–13 Low, 14–26 Moderate, 27–40 High.</li>
+			</ol>
+			<p>Example: If Q4 = 3, it becomes 4 − 3 = 1 before adding to the total.</p>
+		</section>
+	</main>
+
+	<footer class="site-footer" role="contentinfo">
+		<p>
+			Made for educational purposes.
+		</p>
+		<p>
+			References:
+			<br>Cohen, S., Kamarck, T., & Mermelstein, R. (1983). A global measure of perceived stress. Journal of Health and Social Behavior, 24(4), 385–396.
+			<br>Cohen, S., & Williamson, G. (1988). Perceived stress in a probability sample of the United States. In S. Spacapan & S. Oskamp (Eds.), The Social Psychology of Health.
+		</p>
+	</footer>
+
+	<script src="app.js" defer></script>
+</body>
+</html>
